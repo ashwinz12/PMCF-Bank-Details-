@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMCF Bank Details</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 20px;
+    }
+    h2 {
+        font-weight: bold;
+    }
+    .detail {
+        margin: 10px 0;
+        font-size: 18px;
+    }
+    button {
+        margin-left: 10px;
+        padding: 5px 10px;
+        font-size: 14px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        background-color: #007BFF;
+        color: white;
+    }
+    button:hover {
+        background-color: #0056b3;
+    }
+</style>
+</head>
+<body>
+
+<h2>PMCF Bank Details</h2>
+
+<div class="detail">
+    BSB: <span id="bsb">062705</span>
+    <button onclick="copyText('bsb')">Copy</button>
+</div>
+
+<div class="detail">
+    Account Number: <span id="account">10052716</span>
+    <button onclick="copyText('account')">Copy</button>
+</div>
+
+<script>
+function copyText(elementId) {
+    const text = document.getElementById(elementId).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+        alert(`Copied: ${text}`);
+    }).catch(err => {
+        console.error('Failed to copy text: ', err);
+    });
+}
+</script>
+
+</body>
+</html>
